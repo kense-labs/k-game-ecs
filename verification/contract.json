@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 代际实体组件存储(ECS)，复用槽位时递增版本号，确保过期实体句柄绝不能解析到新实体。",
+  "domain": "槽位容量、销毁后复用代际号与过期句柄校验共 24 组 ECS 验证。",
+  "mutant": [
+    "    return slot >= 0 && slot < world.capacity && world.alive[slot] == 1 && world.gens[slot] == gen;",
+    "    return slot >= 0 && slot < world.capacity && world.alive[slot] == 1;"
+  ]
+}

@@ -15,5 +15,13 @@ fn main() {
     let full = game_ecs::spawn_entity(w);
     assert(e3.ok && !full.ok && full.rc == 2);
     assert(game_ecs::ecs_diagnostic(full.rc) == "entity_pool_full");
+    assert(game_ecs::ecs_diagnostic(0) == "ok");
+    assert(game_ecs::ecs_diagnostic(1) == "invalid_world_capacity");
+    assert(game_ecs::ecs_diagnostic(2) == "entity_pool_full");
+    assert(game_ecs::ecs_diagnostic(99) == "unknown_error");
+    var cov_s_1 = game_ecs::EcsWorld { capacity: 0, .. };
+    let cov_r_1 = game_ecs::spawn_entity(cov_s_1);
+    assert(!cov_r_1.ok && cov_r_1.rc == 1);
+    assert(!game_ecs::despawn_entity(w, 99, 1));
     print("E2E OK");
 }

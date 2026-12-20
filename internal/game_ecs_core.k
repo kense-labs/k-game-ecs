@@ -1,4 +1,4 @@
-namespace core;
+namespace game_ecs_core;
 
 import std;
 

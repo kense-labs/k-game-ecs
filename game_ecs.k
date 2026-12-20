@@ -1,7 +1,7 @@
 namespace game_ecs;
 
 import std;
-import .internal.core;
+import .internal.game_ecs_core;
 
 struct EcsWorld {
     capacity:     i64    = 4,
@@ -28,7 +28,7 @@ fn spawn_entity(world: EcsWorld&) -> SpawnResult {
     if world.capacity <= 0 || world.capacity > 8 {
         return SpawnResult { ok: false, rc: 1, .. };
     }
-    let slot = core::find_free_slot(world.alive[..], world.capacity);
+    let slot = game_ecs_core::find_free_slot(world.alive[..], world.capacity);
     if slot < 0 {
         return SpawnResult { ok: false, rc: 2, .. };
     }

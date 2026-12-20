@@ -1,6 +1,6 @@
 # k-game-ecs
 
-K1521 · 实体组件存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1521 · 实体组件存储 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 代际实体组件存储(ECS)，复用槽位时递增版本号，确保过期实体句柄绝不能解析到新实体。
 
@@ -11,7 +11,7 @@ K1521 · 实体组件存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import game_ecs;`：
 
 ```sh
-k add kense-labs/k-game-ecs --version "^0.1.0"
+k add kense-labs/k-game-ecs --version "^0.1.1"
 k lock
 k audit
 ```
